@@ -1,0 +1,14 @@
+.cycle-overlay {
+  pointer-events: none;
+}
+.jewel-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px #ffc56777,
+    inset 0 0 8px #ffc56777;
+}

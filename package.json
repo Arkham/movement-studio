@@ -1,0 +1,41 @@
+{
+  "name": "movement-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "movements/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "new": "node scripts/new-movement.mjs",
+    "test:starter": "npm --prefix templates/movement test && npm --prefix templates/movement run build && node --test tests/isolation.mjs",
+    "build": "npm run build --workspaces && vite build",
+    "test": "npm run test:shared && npm test --workspaces",
+    "test:browser": "npm run build && npm --prefix templates/movement run build && node --test --test-concurrency=1 tests/browser.mjs tests/starter-browser.mjs",
+    "format:check": "npm run format:shared && npm --prefix templates/movement run format:check && npm run format:check --workspaces",
+    "preview": "vite preview",
+    "build:gallery": "vite build",
+    "test:shared": "node --test shared/tests/*.mjs tests/ci.mjs",
+    "format:shared": "prettier --check index.html studio.css vite.config.js \"scripts/*.mjs\" \"tests/*.mjs\" \"shared/**/*.{js,css,mjs}\""
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/noto-sans-display": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "lucide": "^1.90.0",
+    "replicad-opencascadejs": "^1.2.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "elm": "0.19.2-0",
+    "elm-test": "0.19.2-1",
+    "playwright": "1.65.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.4"
+  }
+}

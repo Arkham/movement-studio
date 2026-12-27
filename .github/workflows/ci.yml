@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Format, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select changed movements
+        id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node scripts/ci.mjs >> "$GITHUB_OUTPUT"
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: Check Nix formatting
+        run: nix fmt -- --check flake.nix nix/elm-cache.nix
+      - name: Build and test affected sites
+        env:
+          BUILDS: ${{ steps.plan.outputs.builds }}
+        run: |
+          if [[ "$BUILDS" == all ]]; then
+            nix flake check --no-update-lock-file --print-build-logs
+          else
+            for slug in $BUILDS; do
+              nix build --no-link --no-update-lock-file --print-build-logs ".#$slug"
+            done
+          fi
+      - name: Restore ST36 solids and measurements
+        if: steps.plan.outputs.step == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            movements/st-36/elm-stuff/cad-cache
+            movements/st-36/elm-stuff/cad-results.json
+          key: st-36-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('movements/st-36/public/cad-nominal.json') }}
+          restore-keys: |
+            st-36-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Verify ST36 mechanics and STEP export
+        if: steps.plan.outputs.step == 'true'
+        run: |
+          nix develop --no-update-lock-file --command bash -ec '
+            npm ci --no-audit --no-fund
+            npm run export:step -w st-36
+          '
+      - name: Build site for GitHub Pages
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          nix build --no-update-lock-file --print-build-logs .#default
+          cp -RL result _site
+          chmod -R u+w _site
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

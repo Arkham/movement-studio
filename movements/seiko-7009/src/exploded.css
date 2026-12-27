@@ -1,0 +1,57 @@
+.split-mode .sequence-space,
+.split-mode watch-stage {
+  position: absolute;
+  inset: 0 52px 0 0;
+  grid-area: 2/1/3/2;
+}
+.sequence-space {
+  container-type: size;
+  pointer-events: none;
+}
+.split-mode .paired {
+  width: min(475px, 100%);
+}
+.split-mode .status {
+  display: none;
+}
+@media (max-width: 650px) {
+  .split-mode .sequence-space,
+  .split-mode watch-stage {
+    inset: 0 0 48px;
+  }
+  .split-mode.comparing .sequence-space,
+  .split-mode.comparing watch-stage {
+    inset: 0;
+  }
+}
+@media (max-height: 500px) {
+  .split-mode .sequence-space,
+  .split-mode watch-stage {
+    inset: 0;
+  }
+}
+.watch-space {
+  display: contents;
+}
+.watch-space #labels:empty {
+  display: none;
+}
+.tray-mode .watch-space {
+  display: block;
+  position: absolute;
+}
+.tray-mode watch-stage,
+.tray-mode #labels {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tray-mode .paired:has(.assembly-switch:only-child) {
+  width: min(475px, 100%);
+}
+@media (max-width: 850px) {
+  .construction:not(.split-mode, .tray-mode) {
+    --stage-bottom: 150px;
+  }
+}

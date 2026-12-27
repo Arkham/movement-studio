@@ -1,0 +1,44 @@
+@import "./bench.css";
+@import "./crown.css";
+
+.masthead h1 {
+  align-items: baseline;
+  font-size: 17px;
+  font-size-adjust: cap-height 0.71;
+}
+.calibre {
+  font-weight: 510;
+  letter-spacing: 0.025em;
+}
+.maker {
+  font-family: Georgia, serif;
+  font-weight: bold;
+  letter-spacing: -0.4px;
+  width: auto;
+}
+.overlay-mode #stage {
+  inset: var(--stage-top) 0 var(--stage-bottom);
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.overlay-mode #stage watch-stage {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  position: relative;
+  filter: none;
+  overflow: hidden;
+}
+@media (min-width: 851px) {
+  .app:not(.focus, .cad-mode) .stepper {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .masthead h1 {
+    font-size: 14px;
+  }
+  .facts {
+    font-size: 11px;
+  }
+}

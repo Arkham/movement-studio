@@ -1,0 +1,131 @@
+@import "./manual.css";
+@import "./bench.css";
+@import "./dynamics.css";
+@import "./crown.css";
+@import "./exploded.css";
+@import "./compare.css";
+@import "./overlay.css";
+
+.masthead h1 {
+  align-items: center;
+  font-size: 21px;
+}
+.maker {
+  width: 79px;
+}
+.paired:has(.cad-dock) {
+  width: min(440px, 100%);
+}
+.note.wide {
+  flex: 1 0 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Every tab fills two rows, so the tabs above never move. */
+.cad-dock {
+  --row: 36px;
+}
+.cad-dock .control-row {
+  align-content: start;
+  min-height: calc(2 * var(--row) + 8px);
+}
+.cad-dock .control-row > :is(.note, .readout, input) {
+  height: var(--row);
+  margin-block: 0;
+  line-height: var(--row);
+}
+.cad-dock > .segmented span {
+  color: var(--gold);
+  font: 11px var(--mono);
+}
+.cad-dock .readout {
+  margin-left: auto;
+}
+.part-filter {
+  flex-wrap: wrap;
+}
+@media (pointer: coarse) {
+  .cad-dock {
+    --row: 42px;
+  }
+}
+@container stage (min-width: 900px) {
+  .cad-dock {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  .paired:has(.cad-dock) {
+    width: 760px;
+  }
+  .cad-dock > .segmented {
+    flex-shrink: 0;
+    width: 236px;
+  }
+  .cad-dock .control-row {
+    flex: 1;
+    flex-wrap: nowrap;
+    min-height: 0;
+  }
+  .cad-dock .control-row > .segmented,
+  .cad-dock .control-row > .segmented.axes,
+  .cad-dock .control-row > .segmented.adjust {
+    flex: none;
+  }
+  .cad-dock .note.wide {
+    flex: 1 1 0;
+  }
+  .cad-dock .readout {
+    margin: 0;
+  }
+}
+@media (max-width: 850px) {
+  .comparing .menu {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .paired:has(.cad-dock) {
+    width: 100%;
+  }
+}
+@media (max-height: 500px) {
+  .paired:has(.cad-dock) {
+    width: 100%;
+  }
+  .cad-dock {
+    --row: 26px;
+    flex-direction: row;
+    align-items: end;
+  }
+  .cad-dock > .segmented {
+    flex-shrink: 0;
+  }
+  .cad-dock .control-row {
+    flex: 1;
+    min-height: 0;
+  }
+  .cad-dock .control-row > .segmented.axes {
+    flex: 1;
+  }
+}
+@media (max-width: 790px) {
+  .comparing {
+    --stage-top: 0px;
+    --stage-bottom: 0px;
+  }
+  .comparing :is(.hints, .tools, .scrubber, .separation) {
+    display: none;
+  }
+  .comparing .transport {
+    padding: 3px 7px;
+  }
+  .comparing .play {
+    width: 30px;
+    height: 30px;
+  }
+  .comparing.focus header {
+    display: flex;
+  }
+}

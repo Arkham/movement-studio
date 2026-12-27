@@ -1,0 +1,16 @@
+.over-crown {
+  cursor: ns-resize;
+}
+.keyless .crown-help {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+.keyless .actions.adjust {
+  gap: 5px;
+  margin-top: 8px;
+}
+.keyless .actions.adjust button {
+  flex: 1;
+  padding: 0 4px;
+  font-size: 12px;
+}

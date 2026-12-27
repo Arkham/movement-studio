@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A working Seiko 7009 mechanical watch in Elm and CAD"
+    />
+    <meta name="theme-color" content="#101216" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="A working Seiko 7009A mechanical watch in Elm and CAD"
+    />
+    <meta
+      property="og:description"
+      content="An interactive Seiko 7009A automatic movement. Wind it, set the day and date, take it apart and watch it run."
+    />
+    <meta property="og:image" content="./cover.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="920" />
+    <meta property="og:image:height" content="920" />
+    <meta
+      property="og:image:alt"
+      content="The Seiko 7009A automatic movement reconstructed in interactive 3D CAD"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" href="./cad-nominal.json" as="fetch" crossorigin />
+    <title>Seiko 7009A · Movement Studio</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="/elm.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

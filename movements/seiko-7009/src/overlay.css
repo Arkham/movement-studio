@@ -1,0 +1,13 @@
+photo-overlay.enlarged {
+  cursor: grab;
+  touch-action: none;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+photo-overlay.enlarged:active {
+  cursor: grabbing;
+}
+photo-overlay.enlarged canvas {
+  width: 200%;
+  height: 200%;
+}
